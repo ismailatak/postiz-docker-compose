@@ -1,3 +1,27 @@
+# Coolify VPS Kurulumu
+
+Bu fork, projenin Coolify üzerinden VPS ortamında çalıştırılabilmesi için bazı değişiklikler içerir.
+
+## Yapılan Değişiklikler
+docker-compose.yaml içerisinde temporal-ui portu, olası port çakışmalarını önlemek için 8080 yerine 8081 olarak değiştirildi.
+
+## Coolify Yapılandırması
+Coolify, dynamicconfig klasörünü otomatik oluşturmasına rağmen development-sql.yaml dosyasını oluşturmayabilir.
+
+### Bu durumda dosyayı manuel olarak oluşturun (değerler için fork'u kontrol et):
+```
+cat > /data/coolify/applications/{application_id}/dynamicconfig/development-sql.yaml <<'EOF'
+limit.maxIDLength:
+  - value: 255
+    constraints: {}
+EOF
+```
+
+{application_id} alanını kendi Coolify uygulama ID'niz ile değiştirin.
+
+Dosyayı oluşturduktan sonra Coolify üzerinden uygulamayı yeniden deploy edin.
+
+---
 
 ## Watch the Tutorial for docker-compose install:
 [https://m.youtube.com/watch?v=A6CjAmJOWvA&t=5s](https://m.youtube.com/watch?v=A6CjAmJOWvA&t=5s)
