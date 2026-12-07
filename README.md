@@ -5,6 +5,7 @@ Bu fork, projenin Coolify üzerinden VPS ortamında çalıştırılabilmesi içi
 ## Yapılan Değişiklikler
 #### docker-compose.yaml içerisinde temporal-ui portu, olası port çakışmalarını önlemek için 8080 yerine 8081 olarak değiştirildi.
 #### docker-compose.yaml içerisinde MAIN_URL, FRONTEND_URL, NEXT_PUBLIC_BACKEND_URL, JWT_SECRET, EMAIL_PROVIDER, RESEND_API_KEY, EMAIL_FROM_NAME, EMAIL_FROM_ADDRESS değerleri variables olarak değiştirildi.
+#### docker-compose.yaml içerisinde ChatGPT plugins ve Custom MCP için configs: - source: postiz_nginx_config target: /etc/nginx/nginx.conf ve POSTIZ MCP OAUTH FIX(postiz_nginx_config için nginx.conf override) değişiklikleri uygulandı.
 
 ## Coolify Yapılandırması
 Coolify, dynamicconfig klasörünü otomatik oluşturmasına rağmen development-sql.yaml dosyasını oluşturmayabilir.
